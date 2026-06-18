@@ -1,0 +1,4 @@
+find_package(OpenCV REQUIRED COMPONENTS core)
+
+add_library(FaceTrackingInterface INTERFACE face_tracking_interface.h)
+target_link_libraries(FaceTrackingInterface INTERFACE opencv_core)
