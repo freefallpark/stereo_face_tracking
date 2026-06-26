@@ -2,3 +2,5 @@ find_package(OpenCV REQUIRED COMPONENTS core)
 
 add_library(StereoFaceTrackingBase INTERFACE face_tracking_interface.h)
 target_link_libraries(StereoFaceTrackingBase INTERFACE opencv_core)
+
+add_subdirectory(inspire_face)
