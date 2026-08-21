@@ -9,6 +9,8 @@
 #include <memory>
 #include <vector>
 
+#include <ng-log/logging.h>
+
 #include <opencv2/core/core.hpp>
 
 namespace re::face_track {
@@ -59,7 +61,10 @@ class StereoFaceTrackingBase {
   virtual void StopImpl() = 0;
 
   [[nodiscard]] bool TriggerOnNewStereoFaces(std::vector<StereoFace> faces) const {
-    if (!callbacks_) { return false; }
+    if (!callbacks_) {
+      LOG(WARNING) << "No callbacks registered";
+      return false;
+    }
     callbacks_->OnNewStereoFaces(std::move(faces));
     return true;
   }

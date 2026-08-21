@@ -53,6 +53,7 @@ Process::ReturnCode Process::Run(const std::atomic<bool>& g_quit) const {
   if (client_->Init() != stereo_camera::Client::ReturnCode::kOk) {
     return ReturnCode::kInitFailure;
   }
+  std::this_thread::sleep_for(std::chrono::milliseconds(100));
 
   while (!g_quit.load()) {
     std::this_thread::sleep_for(std::chrono::milliseconds(10));
@@ -68,8 +69,8 @@ void Process::ClientCallbackAdaptor::OnNewStereoData(const stereo_camera::Stereo
 }
 
 Process::StereoCallbackAdaptor::StereoCallbackAdaptor(Process& process) : process_(process) {}
-void Process::StereoCallbackAdaptor::OnNewStereoFaces(std::vector<StereoFace> stereo_faces) {
-  process_.NewStereoFacesHandler(stereo_faces);
+void Process::StereoCallbackAdaptor::OnNewStereoFaces(const std::vector<StereoFace> faces) {
+  process_.NewStereoFacesHandler(faces);
 }
 void Process::NewStereoDataHandler(const stereo_camera::StereoData& stere_data) const {
   const auto l_img = FrameToMat(stere_data.left());

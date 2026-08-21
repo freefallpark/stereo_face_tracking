@@ -24,7 +24,9 @@ class InspireFaceTracker : public StereoFaceTrackingBase {
   void StopImpl() override;
 
  private:
+  bool face_launch_succeeded{false};
   HFSession session_{nullptr};
+  HFloat recommended_cosine_threshold_{0.0F};
 };
 
 } // namespace re::face_track

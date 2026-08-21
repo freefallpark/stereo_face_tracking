@@ -7,7 +7,7 @@
 
 #include <atomic>
 
-#include <ipc/client_base.h>
+#include <stereo_camera/ipc/client_base.h>
 
 #include "face_tracking/face_tracking_interface.h"
 
